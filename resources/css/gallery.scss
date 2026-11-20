@@ -252,13 +252,25 @@ $font3: #555;
 body {
     overflow-y: scroll !important;
 }
-.blueimp-gallery .modal-body {
-    position: relative;
-    text-align: center;
-    padding: 0 0 56.25% 0;
-    overflow: hidden;
-    cursor: pointer;
-    background: var(--bs-body-bg);
+
+// The sidebar snippet: thumbnails that open the media viewer of the core
+#space-gallery-snippet .gallery-snippet-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+
+    a {
+        display: block;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: var(--bs-border-radius-sm);
+    }
 }
 
 .red {

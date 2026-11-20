@@ -18,6 +18,7 @@ use yii\helpers\Html;
 
 /* @var $fileUrl string */
 /* @var $uiGalleryId string */
+/* @var $displayUrl string|null */
 /* @var $imagePadding string */
 /* @var $thumbnailUrl string */
 /* @var $footerOverwrite string */
@@ -35,14 +36,13 @@ $bundle = Assets::register($this);
 <div class="col-6 col-md-4 col-lg-3 col-xl-2 col-xl-2 gallery-list-entry">
     <div class="panel panel-default">
         <div class="panel-body">
-            <a href="<?= $fileUrl ?>#.jpeg"
+            <a href="<?= $fileUrl ?>"
                 <?php if ($uiGalleryId): ?>
-                    data-type="image"
-                    data-bs-toggle="lightbox"
-                    data-parent="#gallery-content"
-                    data-description="<?= Html::encode($title) ?>"
                     title="<?= Html::encode($title) ?>"
                     data-ui-gallery="<?= $uiGalleryId ?>"
+                    <?php if ($displayUrl): ?>
+                        data-ui-gallery-src="<?= Html::encode($displayUrl) ?>"
+                    <?php endif; ?>
                 <?php endif; ?>>
                 <img class="gallery-img d-none <?= $imagePadding ? 'padding15perc' : '' ?>" src="<?= $thumbnailUrl ?>"
                      alt="<?= Html::encode($title) ?>" />

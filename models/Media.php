@@ -4,6 +4,7 @@ namespace humhub\modules\gallery\models;
 
 use humhub\modules\content\components\ContentActiveRecord;
 use humhub\modules\content\models\Content;
+use humhub\modules\file\converter\DisplayImage;
 use humhub\modules\file\handler\DownloadFileHandler;
 use humhub\modules\file\models\File;
 use humhub\modules\gallery\helpers\Url;
@@ -144,6 +145,19 @@ class Media extends ContentActiveRecord
         }
 
         return DownloadFileHandler::getUrl($this->baseFile, $download);
+    }
+
+    /**
+     * What the media viewer of the core shows of the image: its display version (`data-ui-gallery-src`)
+     *
+     * @return string|null `null` where the viewer shows the file itself
+     * @since 1.10
+     */
+    public function getDisplayUrl(): ?string
+    {
+        $displayImage = new DisplayImage();
+
+        return $this->baseFile !== null && $displayImage->applyFile($this->baseFile) ? $displayImage->getUrl() : null;
     }
 
     public function getCreator()

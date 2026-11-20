@@ -15,7 +15,6 @@ Module for managing galleries inside spaces and on profiles.
 - User choosable gallery preview image from gallery content
 - Delete multiple files inside a gallery at once
 - Enable sorting of gallery images
-- Display image description somewhere in the blueimp gallery view
 - Some kind of pagination for long long galleries
 - Support for videos
 - Support embedded videos (youtube, ...)

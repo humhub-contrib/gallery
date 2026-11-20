@@ -10,6 +10,7 @@ namespace humhub\modules\gallery\widgets;
 
 use humhub\helpers\Html;
 use humhub\modules\content\widgets\richtext\RichText;
+use humhub\modules\file\converter\DisplayImage;
 use humhub\modules\file\models\File;
 use humhub\modules\gallery\helpers\Url;
 use humhub\modules\gallery\libs\FileUtils;
@@ -49,6 +50,7 @@ class GalleryListEntry extends Widget
         $metaData['creatorUrl'] = !empty($metaData['creator']) ? $metaData['creator']->createUrl() : '';
         $metaData['creatorThumbnailUrl'] = !empty($metaData['creator']) ? $metaData['creator']->image->getUrl() : '';
         $metaData['uiGalleryId'] = $this->parentGallery ? "GalleryModule-Gallery-" . $this->parentGallery->id : '';
+        $metaData['displayUrl'] ??= null;
 
         return $this->render('galleryListEntry', $metaData);
     }
@@ -65,6 +67,7 @@ class GalleryListEntry extends Widget
             'editUrl' => Url::toEditMedia($contentContainer, $media),
             'downloadUrl' => $media->getFileUrl(true),
             'fileUrl' => $media->getFileUrl(),
+            'displayUrl' => $media->getDisplayUrl(),
             'thumbnailUrl' => $media->getSquarePreviewImageUrl(),
             'writeAccess' => $media->content->canEdit(),
             'contentObject' => $media,
@@ -79,6 +82,7 @@ class GalleryListEntry extends Widget
         $file = $model instanceof File ? $model : File::findOne($model['id']);
         $contentObject = FileUtils::getBaseObject($file);
         $content = $contentObject->content;
+        $displayImage = new DisplayImage();
 
         return [
             'creator' => '', // not in use
@@ -88,6 +92,7 @@ class GalleryListEntry extends Widget
             'editUrl' => '',
             'downloadUrl' => $file->getUrl(['download' => true]),
             'fileUrl' =>  $file->getUrl(),
+            'displayUrl' => $displayImage->applyFile($file) ? $displayImage->getUrl() : null,
             'thumbnailUrl' => SquarePreviewImage::getSquarePreviewImageUrlFromFile($file),
             'writeAccess' => false,
             'contentObject' => $contentObject,
