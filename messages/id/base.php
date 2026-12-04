@@ -6,7 +6,7 @@ return [
     'Description' => 'Deskripsi',
     'Edit' => 'Ubah',
     'Settings' => 'Pengaturan',
-    'Show more' => 'Lihat Semua',
+    'Show more' => 'Tampilkan lebih banyak',
     'Title' => 'Judul',
     'Upload' => 'Unggah',
     '<strong>Add</strong> new gallery' => '',

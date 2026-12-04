@@ -49,7 +49,7 @@ return [
     'This gallery contains all posted media files from the space.' => 'แกลเลอรีนี้มีไฟล์สื่อที่โพสต์ทั้งหมดจากพื้นที่',
     'This gallery contains all posted pictures.' => 'แกลเลอรี่นี้มีรูปภาพที่โพสต์ทั้งหมด',
     'Title' => 'หัวข้อ',
-    'Upload' => 'ที่อัพโหลด',
+    'Upload' => 'อัปโหลด',
     'added by ' => 'เพิ่มโดย',
     '<strong>Gallery</strong> module configuration' => '',
     '<strong>Gallery</strong> of posted media files' => '',

@@ -44,7 +44,7 @@ return [
     'This gallery contains all posted media files from the space.' => 'В этом альбоме собраны все файлы из сообщества',
     'This gallery contains all posted pictures.' => 'В этом альбоме собраны все опубликованные изображения',
     'Title' => 'Заголовок',
-    'Upload' => 'Загрузть',
+    'Upload' => 'Загрузить',
     'added by ' => 'добавлено',
     '<strong>Edit</strong> media' => '',
     '<strong>Gallery</strong> of posted media files' => '',
