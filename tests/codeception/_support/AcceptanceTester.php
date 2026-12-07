@@ -68,6 +68,9 @@ class AcceptanceTester extends \AcceptanceTester
 
         $this->click('Save', '#globalModal');
         $this->waitForText('Gallery ' . $title, 10, '#gallery-container .panel-heading');
+        // Close the "Saved" toast: it stays at least 5 s, and a later seeSuccess() would find it on a page that
+        // a redirect is about to replace
+        $this->seeSuccess('Saved');
 
         if ($public) {
             $this->see('Public');
