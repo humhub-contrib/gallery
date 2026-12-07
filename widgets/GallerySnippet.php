@@ -16,6 +16,7 @@
 
 namespace humhub\modules\gallery\widgets;
 
+use humhub\modules\gallery\assets\SnippetAssets;
 use humhub\modules\gallery\permissions\WriteAccess;
 use Yii;
 use humhub\components\Widget;
@@ -53,6 +54,8 @@ class GallerySnippet extends Widget
         if (!count($images)) {
             return;
         }
+
+        SnippetAssets::register($this->view);
 
         return $this->render('gallerySnippet', [
             'images' => $images,

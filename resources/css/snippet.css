@@ -1,0 +1,19 @@
+/* The sidebar snippet: thumbnails that open the media viewer of the core */
+#space-gallery-snippet .gallery-snippet-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+}
+
+#space-gallery-snippet .gallery-snippet-images a {
+    display: block;
+}
+
+#space-gallery-snippet .gallery-snippet-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--bs-border-radius-sm);
+}
