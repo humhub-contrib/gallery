@@ -7,7 +7,7 @@
 /* @var $images \humhub\modules\gallery\models\Media[] */
 
 use humhub\helpers\Html;
-    use humhub\widgets\menu\MenuLink;
+use humhub\widgets\menu\MenuLink;
 use humhub\widgets\SidebarCard;
 
 $menu = [];
