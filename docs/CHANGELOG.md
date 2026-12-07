@@ -5,6 +5,7 @@ Changelog
 -------------------
 - Enh: The sidebar snippet is a sidebar card of the core 1.20 with menu links, instead of a Bootstrap 3 panel with a panel menu
 - Enh: The sidebar snippet shows thumbnails that open the core's media viewer instead of a blueimp carousel, the viewer shows the display version of an image (humhub/humhub#6704)
+- Fix: The thumbnails of the sidebar snippet were not shown as a grid on the Space and profile pages: their styles came with the gallery pages' asset bundle, which those pages do not load; they now have a small bundle of their own
 - Fix: The gallery tile's menu and creator link appear on keyboard focus, and the menu buttons have names (humhub/humhub#8721)
 - Enh: Dark mode: hard-coded greys and light backgrounds became colour tokens of the core (humhub/humhub#8710)
 - Enh: Colour tokens of the core 1.20 instead of the deprecated ones (humhub/humhub#8707)

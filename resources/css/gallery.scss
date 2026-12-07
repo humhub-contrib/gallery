@@ -253,26 +253,6 @@ body {
     overflow-y: scroll !important;
 }
 
-// The sidebar snippet: thumbnails that open the media viewer of the core
-#space-gallery-snippet .gallery-snippet-images {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-
-    a {
-        display: block;
-    }
-
-    img {
-        display: block;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1;
-        object-fit: cover;
-        border-radius: var(--bs-border-radius-sm);
-    }
-}
-
 .red {
     background-color: red;
     padding: 10px;
